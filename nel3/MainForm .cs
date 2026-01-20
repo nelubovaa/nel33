@@ -1,0 +1,41 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using nel3.DBContext;
+
+namespace nel3
+{
+    public partial class MainForm : Form
+    {
+        public MainForm()
+        {
+            InitializeComponent();
+        }
+        Model1 model = new Model1();
+
+  
+
+        private void buttonAdd_Click(object sender, EventArgs e)
+        {
+            FormAddUsers from = new FormAddUsers();
+            from.ShowDialog();
+            dataGridView1.DataSource = model.Users.ToList();
+        }
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void MainForm_Load(object sender, EventArgs e)
+        {
+            dataGridView1.DataSource = model.Users.ToList();
+        }
+    }
+}
